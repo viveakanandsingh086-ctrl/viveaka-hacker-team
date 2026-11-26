@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIVEAKA HACKER | Home</title>
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QJ444YSQPE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+
+  gtag('js', new Date());
+  gtag('config', 'G-QJ444YSQPE');
+</script>
+<!-- End Google Analytics -->
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height:100vh;
+  background:#050807;
+  color:#e5ffed;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  text-align:center;
+  padding:34px 16px 26px;
+  background:#080e0a;
+  border-bottom:2px solid #00ff41;
+}
+
+header h1 {
+  color:#00ff41;
+  font-size:clamp(26px,4vw,42px);
+  text-shadow:0 0 12px #00ff4166;
+}
+
+header p {
+  margin-top:10px;
+  color:#c5d7ca;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  padding:13px;
+  background:#101510;
+  border-bottom:1px solid #164d24;
+}
+
+nav button {
+  background:transparent;
+  color:#00ff41;
+  border:1px solid #164d24;
+  padding:9px 16px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+nav button:hover {
+  color:white;
+  border-color:#00ff41;
+}
+
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+#homePanel h2 {
+  color:#00ff41;
+  margin-bottom:12px;
+}
+
+#homePanel p {
+  color:#d5e2d8;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+
+.card {
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:22px;
+  border:1px solid #164d24;
+  border-radius:10px;
+  background:#101810;
+  color:#e5ffed;
+  cursor:pointer;
+  min-height:160px;
+}
+
+.card:hover {
+  border-color:#00ff41;
+  transform:translateY(-2px);
+  box-shadow:0 0 18px #00ff411a;
+}
+
+.card-title {
+  color:#00ff41;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.card-desc {
+  color:#c7d5cb;
+  line-height:1.5;
+}
+
+.card-cta {
+  color:#fff;
+  font-weight:bold;
+  margin-top:auto;
+}
+
+#pagePanel {
+  display:none;
+}
+
+.page-bar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+  color:#00ff41;
+}
+
+.page-bar button {
+  background:#00ff41;
+  color:#000;
+  border:0;
+  padding:9px 15px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+iframe {
+  width:100%;
+  height:calc(100vh - 170px);
+  min-height:600px;
+  border:1px solid #164d24;
+  border-radius:8px;
+  background:white;
+}
+
+footer {
+  text-align:center;
+  color:#9eaea2;
+  padding:25px;
+  border-top:1px solid #164d24;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ VIVEAKA HACKER TEAM ⚡</h1>
+  <p>Cybersecurity • Ethical Learning • Web Development</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button onclick="showHome()">Home</button>
+</nav>
+
+<main>
+
+<section id="homePanel">
+  <h2>Home</h2>
+
+  <p>
+    Welcome! Select any page below to open it.
+    The original HTML files are included with their original filenames
+    and their contents are kept unchanged.
+  </p>
+
+  <div class="grid">
+
+    <button class="card" onclick="openPage('Introduction of hacking.html')">
+      <span class="card-title">Introduction of Hacking</span>
+      <span class="card-desc">Learn ethical hacking and cybersecurity basics.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+    <button class="card" onclick="openPage('How to protect our system.html')">
+      <span class="card-title">How to Protect Our System</span>
+      <span class="card-desc">System protection guidance.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+    <button class="card" onclick="openPage('How We Safe On Internet.html')">
+      <span class="card-title">How We Stay Safe on Internet</span>
+      <span class="card-desc">Internet safety and awareness.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+    <button class="card" onclick="openPage('KALI by VIVEAKA.html')">
+      <span class="card-title">Kali Linux by Viveaka</span>
+      <span class="card-desc">Kali Linux learning material.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+    <button class="card" onclick="openPage('PROTECT YOUR SYSTEM FROM MALWARE & VIRUSES.html')">
+      <span class="card-title">Protect Your System from Malware &amp; Viruses</span>
+      <span class="card-desc">Malware, virus, and system defense.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+    <button class="card" onclick="openPage('Viveaka Coding.html')">
+      <span class="card-title">Viveaka Coding</span>
+      <span class="card-desc">HTML coding learning platform.</span>
+      <span class="card-cta">Open page →</span>
+    </button>
+
+  </div>
+</section>
+
+<section id="pagePanel">
+
+  <div class="page-bar">
+    <button onclick="showHome()">← Back to Home</button>
+    <strong id="pageTitle">Selected page</strong>
+  </div>
+
+  <iframe id="pageFrame" title="Selected website page"></iframe>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 Viveaka Hacker Website • Learn Ethically • Stay Curious
+</footer>
+
+<script>
+
+function trackPageView(title, path) {
+
+  if (typeof gtag === 'function') {
+
+    gtag('event', 'page_view', {
+
+      page_title: title,
+
+      page_location: window.location.origin + path,
+
+      page_path: path
+
+    });
+
+  }
+
+}
+
+function showHome() {
+
+  const pagePanel = document.getElementById('pagePanel');
+
+  const homePanel = document.getElementById('homePanel');
+
+  const wasPageOpen = pagePanel.style.display === 'block';
+
+  homePanel.style.display = 'block';
+
+  pagePanel.style.display = 'none';
+
+  document.getElementById('pageFrame').src = 'about:blank';
+
+  if (wasPageOpen) {
+
+    trackPageView('Home', '/');
+
+  }
+
+  window.scrollTo(0,0);
+
+}
+
+function openPage(file) {
+
+  document.getElementById('homePanel').style.display = 'none';
+
+  document.getElementById('pagePanel').style.display = 'block';
+
+  const displayTitle = file.replace(/\.html$/i, '');
+
+  document.getElementById('pageTitle').textContent = displayTitle;
+
+  document.getElementById('pageFrame').src = file;
+
+  // Track selected topic in Google Analytics
+
+  trackPageView(displayTitle, '/' + encodeURIComponent(file));
+
+  window.scrollTo(0,0);
+
+}
+
+</script>
+
+</body>
+</html>
