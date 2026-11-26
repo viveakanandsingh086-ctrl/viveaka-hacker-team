@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>HOW WE CAN PROTECT OUR SYSTEM FROM MALWARE & VIRUSES | VIVEAKA HACKER</title>
+
+<style>
+    :root {
+        --bg: #020503;
+        --card: rgba(5, 18, 8, 0.90);
+        --primary: #00ff41;
+        --green: #00ff9d;
+        --text: #eaffed;
+        --muted: #b7d8bd;
+        --border: rgba(0, 255, 65, 0.35);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Consolas, "Courier New", monospace;
+        line-height: 1.7;
+        overflow-x: hidden;
+    }
+
+    /* FULL-SCREEN ANIMATED HACKER BACKGROUND */
+
+    #hacker-background {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        background: #020503;
+    }
+
+    /* CONTENT ALWAYS APPEARS ABOVE THE ANIMATION */
+
+    header,
+    nav,
+    main,
+    footer {
+        position: relative;
+        z-index: 1;
+    }
+
+    a {
+        color: var(--green);
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ffffff;
+        text-shadow: 0 0 10px var(--primary);
+    }
+
+    header {
+        text-align: center;
+        padding: 35px 20px;
+        background: rgba(0, 5, 2, 0.88);
+        border-bottom: 2px solid var(--primary);
+        box-shadow: 0 0 25px rgba(0, 255, 65, 0.15);
+    }
+
+    header h1 {
+        color: var(--primary);
+        font-size: clamp(1.5rem, 4vw, 2.8rem);
+        line-height: 1.3;
+        text-shadow: 0 0 12px rgba(0, 255, 65, 0.7);
+        overflow-wrap: anywhere;
+    }
+
+    header p {
+        color: var(--muted);
+        margin-top: 12px;
+    }
+
+    .terminal-label {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 5px 12px;
+        border: 1px solid var(--primary);
+        color: var(--green);
+        background: rgba(0, 20, 5, 0.85);
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px;
+        background: rgba(1, 8, 3, 0.95);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+    }
+
+    nav a {
+        padding: 7px 12px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
+
+    nav a:hover {
+        border-color: var(--primary);
+        background: rgba(0, 255, 65, 0.08);
+    }
+
+    main {
+        width: min(1150px, 92%);
+        margin: 0 auto;
+        padding: 25px 0 45px;
+    }
+
+    section {
+        scroll-margin-top: 100px;
+        margin-bottom: 30px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 40px 25px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(2, 12, 4, 0.77);
+        box-shadow: 0 0 25px rgba(0, 255, 65, 0.08);
+    }
+
+    .hero h2 {
+        color: var(--green);
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        max-width: 800px;
+        margin: 0 auto 20px;
+        color: var(--muted);
+    }
+
+    .button {
+        display: inline-block;
+        padding: 11px 18px;
+        margin: 5px;
+        color: #001504;
+        background: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: 5px;
+        font-weight: bold;
+        transition: 0.2s;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .button:hover {
+        color: var(--primary);
+        background: transparent;
+        box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+    }
+
+    .section-title {
+        color: var(--primary);
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        margin-bottom: 18px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        text-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: rgba(3, 14, 6, 0.90);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+        transition: transform 0.2s, border-color 0.2s;
+        overflow-wrap: anywhere;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+        box-shadow: 0 0 18px rgba(0, 255, 65, 0.12);
+    }
+
+    .card h3 {
+        color: var(--green);
+        margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+        color: var(--muted);
+    }
+
+    ul,
+    ol {
+        padding-left: 22px;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    .notice {
+        padding: 18px;
+        margin: 18px 0;
+        border-left: 4px solid var(--primary);
+        border-radius: 5px;
+        background: rgba(4, 24, 9, 0.91);
+        color: var(--muted);
+    }
+
+    .warning {
+        border-left-color: #ffcc33;
+        background: rgba(30, 22, 3, 0.92);
+    }
+
+    .warning strong {
+        color: #ffdb70;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 18px;
+        margin: 15px 0;
+        color: #80ff98;
+        background: rgba(0, 3, 1, 0.96);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow-x: auto;
+    }
+
+    code {
+        color: var(--green);
+        font-family: Consolas, "Courier New", monospace;
+    }
+
+    .checklist {
+        list-style: none;
+        padding: 0;
+    }
+
+    .checklist li {
+        padding: 10px;
+        margin-bottom: 8px;
+        background: rgba(0, 30, 8, 0.75);
+        border: 1px solid rgba(0, 255, 65, 0.15);
+        border-radius: 5px;
+    }
+
+    .checklist input {
+        width: 17px;
+        height: 17px;
+        margin-right: 10px;
+        accent-color: var(--primary);
+        vertical-align: middle;
+    }
+
+    .progress-wrap {
+        height: 12px;
+        margin: 15px 0;
+        background: #102016;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        width: 0%;
+        height: 100%;
+        background: var(--primary);
+        box-shadow: 0 0 10px var(--primary);
+        transition: width 0.25s;
+    }
+
+    .progress-text {
+        color: var(--green);
+        margin-bottom: 10px;
+    }
+
+    .contact {
+        padding: 25px;
+        background: rgba(3, 14, 6, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+    }
+
+    .contact p {
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-contact {
+        max-width: 700px;
+        margin: 18px auto 5px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(0, 20, 5, 0.75);
+        overflow-wrap: anywhere;
+    }
+
+    .footer-contact p {
+        margin: 8px 0;
+    }
+
+    .footer-contact a {
+        color: var(--green);
+        overflow-wrap: anywhere;
+    }
+
+    .footer-contact a:hover {
+        color: #ffffff;
+        text-shadow: 0 0 10px var(--primary);
+    }
+
+    footer {
+        padding: 25px 15px;
+        text-align: center;
+        background: rgba(0, 3, 1, 0.96);
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+    }
+
+    footer p {
+        margin: 5px 0;
+    }
+
+    .green {
+        color: var(--green);
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        header {
+            padding: 25px 14px;
+        }
+
+        nav {
+            gap: 4px;
+            padding: 8px;
+        }
+
+        nav a {
+            padding: 6px 8px;
+            font-size: 0.8rem;
+        }
+
+        main {
+            width: 94%;
+            padding-top: 16px;
+        }
+
+        .hero {
+            padding: 28px 16px;
+        }
+
+        .card {
+            padding: 17px;
+        }
+
+        .footer-contact {
+            padding: 13px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .card,
+        .button,
+        .progress-bar {
+            transition: none;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- FULL-SCREEN HACKER MATRIX ANIMATION -->
+
+<canvas id="hacker-background" aria-hidden="true"></canvas>
+
+<header>
+    <h1>VIVEAKA HACKER</h1>
+
+    <p>
+        HOW WE CAN PROTECT OUR SYSTEM FROM ANY TYPE OF MALWARE &amp; VIRUSES
+    </p>
+
+    <div class="terminal-label">
+        [ SYSTEM SECURITY // DEFENSIVE CYBERSECURITY ]
+    </div>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#malware">Malware</a>
+    <a href="#protection">Protection</a>
+    <a href="#windows">Windows</a>
+    <a href="#linux">Linux</a>
+    <a href="#mobile">Mobile Security</a>
+    <a href="#recovery">Recovery</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+        <h2>WELCOME TO THE CYBERSECURITY ZONE</h2>
+
+        <p>
+            Learn how malware and computer viruses work, understand common
+            cyber threats, and discover practical ways to protect your
+            computer, mobile phone, personal files, and online accounts.
+        </p>
+
+        <a class="button" href="#protection">START PROTECTING YOUR SYSTEM</a>
+        <a class="button" href="#checklist">SECURITY CHECKLIST</a>
+    </section>
+
+    <!-- MALWARE -->
+
+    <section id="malware">
+        <h2 class="section-title">01 // UNDERSTANDING MALWARE</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Computer Virus</h3>
+                <p>
+                    A computer virus is malicious code that can attach
+                    itself to files or programs and spread when infected
+                    content is executed. It may damage files or disrupt
+                    normal system operation.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Worm</h3>
+                <p>
+                    A worm can spread between systems, often across
+                    networks, without needing to attach itself to another
+                    file. Keep devices updated and secure your network.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Trojan Horse</h3>
+                <p>
+                    A Trojan disguises itself as legitimate software.
+                    Download applications only from trusted sources and
+                    avoid suspicious attachments or installers.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Ransomware</h3>
+                <p>
+                    Ransomware can encrypt files and demand payment.
+                    Maintain offline or otherwise isolated backups and
+                    never rely on a single copy of important data.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Spyware</h3>
+                <p>
+                    Spyware may secretly collect information about a
+                    person's activity. Review application permissions,
+                    use reputable security software, and check for
+                    unfamiliar applications.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Adware</h3>
+                <p>
+                    Adware can display unwanted advertisements or redirect
+                    browser activity. Remove suspicious extensions and
+                    avoid bundled software from untrusted websites.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Keylogger</h3>
+                <p>
+                    A keylogger records keyboard input and may steal
+                    passwords. Use multifactor authentication and never
+                    install unknown programs that request excessive
+                    permissions.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Rootkit</h3>
+                <p>
+                    A rootkit attempts to conceal malicious activity or
+                    maintain privileged access. Keep the operating system
+                    updated and seek professional help if deep compromise
+                    is suspected.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PROTECTION -->
+
+    <section id="protection">
+        <h2 class="section-title">02 // HOW TO PROTECT YOUR SYSTEM</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>01. Keep Software Updated</h3>
+                <p>
+                    Install security updates for your operating system,
+                    browser, applications, and device firmware. Updates
+                    help fix vulnerabilities that attackers may exploit.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>02. Use Trusted Security Software</h3>
+                <p>
+                    Enable built-in security protections or use a
+                    reputable security product. Keep real-time protection
+                    active and investigate security warnings carefully.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>03. Use Strong Passwords</h3>
+                <p>
+                    Create unique passwords for different accounts.
+                    A password manager can help generate and store them
+                    securely. Enable multifactor authentication wherever
+                    available.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>04. Avoid Suspicious Downloads</h3>
+                <p>
+                    Do not run unknown executable files, cracked software,
+                    suspicious email attachments, or programs from
+                    untrusted websites.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>05. Enable Your Firewall</h3>
+                <p>
+                    A firewall helps control network connections. Keep
+                    your operating system's firewall enabled and avoid
+                    opening services to the internet without a clear
+                    security need.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>06. Back Up Important Files</h3>
+                <p>
+                    Back up important files regularly. Keep at least one
+                    backup disconnected from your computer or protected
+                    against changes made by compromised accounts.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="notice">
+            <strong class="green">SECURITY TIP:</strong>
+            No single tool can prevent every threat. The strongest
+            protection combines updates, careful browsing, trusted
+            security software, multifactor authentication, and backups.
+        </div>
+    </section>
+
+    <!-- WINDOWS SECURITY -->
+
+    <section id="windows">
+        <h2 class="section-title">03 // WINDOWS SECURITY</h2>
+
+        <div class="card">
+            <h3>Windows Defender and Firewall</h3>
+
+            <ol>
+                <li>Open Windows Security from the Start menu.</li>
+                <li>Open Virus &amp; threat protection.</li>
+                <li>Check that real-time protection is enabled.</li>
+                <li>Install available security intelligence updates.</li>
+                <li>Run a quick scan or a full scan if needed.</li>
+                <li>Open Firewall &amp; network protection and check your firewall status.</li>
+                <li>Keep Windows Update enabled.</li>
+            </ol>
+
+            <div class="notice">
+                Menu names may vary slightly depending on your Windows
+                version and device configuration.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Useful Windows Commands</h3>
+
+            <p>
+                Open Command Prompt or PowerShell normally unless
+                administrator privileges are specifically required.
+            </p>
+
+            <pre><code>systeminfo</code></pre>
+
+            <p>
+                Displays information about the Windows installation and system.
+            </p>
+
+            <pre><code>ipconfig</code></pre>
+
+            <p>
+                Displays network adapter configuration.
+            </p>
+
+            <pre><code>netstat -ano</code></pre>
+
+            <p>
+                Lists network connections and associated process IDs.
+                An entry alone does not prove malware is present.
+            </p>
+
+            <pre><code>sfc /scannow</code></pre>
+
+            <p>
+                Checks and attempts to repair protected Windows system files.
+                Run this in an administrator terminal.
+            </p>
+        </div>
+    </section>
+
+    <!-- LINUX SECURITY -->
+
+    <section id="linux">
+        <h2 class="section-title">04 // LINUX SECURITY</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Update Packages</h3>
+
+                <p>
+                    On Debian or Ubuntu-based distributions, update package
+                    information and install available upgrades:
+                </p>
+
+                <pre><code>sudo apt update
+```
+
+sudo apt upgrade</code></pre> </article>
+
+```
+            <article class="card">
+                <h3>Check Disk Space</h3>
+
+                <p>
+                    Review available disk space and identify partitions
+                    that are nearly full:
+                </p>
+
+                <pre><code>df -h</code></pre>
+            </article>
+
+            <article class="card">
+                <h3>Review Running Processes</h3>
+
+                <p>
+                    Inspect running processes. Investigate suspicious
+                    items before stopping or deleting anything:
+                </p>
+
+                <pre><code>ps aux</code></pre>
+            </article>
+
+            <article class="card">
+                <h3>Review Network Sockets</h3>
+
+                <p>
+                    Display listening ports and active network sockets
+                    on systems with the relevant utility installed:
+                </p>
+
+                <pre><code>ss -tulpn</code></pre>
+            </article>
+
+        </div>
+
+        <div class="notice warning">
+            <strong>WARNING:</strong>
+            Do not copy and execute commands from unknown sources.
+            Avoid destructive commands and do not delete system files
+            merely because their names look unfamiliar.
+        </div>
+    </section>
+
+    <!-- MOBILE SECURITY -->
+
+    <section id="mobile">
+        <h2 class="section-title">05 // MOBILE SECURITY</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Android Security</h3>
+
+                <ul>
+                    <li>Install applications from trusted sources.</li>
+                    <li>Keep Android and applications updated.</li>
+                    <li>Review app permissions regularly.</li>
+                    <li>Keep Google Play Protect enabled where available.</li>
+                    <li>Remove applications you do not recognize or trust.</li>
+                    <li>Never share verification codes with strangers.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h3>iPhone Security</h3>
+
+                <ul>
+                    <li>Install the latest available iOS updates.</li>
+                    <li>Use a strong device passcode.</li>
+                    <li>Enable Face ID or Touch ID where available.</li>
+                    <li>Review privacy and application permissions.</li>
+                    <li>Be careful with unexpected links and attachments.</li>
+                    <li>Enable account security features.</li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- MALWARE RECOVERY -->
+
+    <section id="recovery">
+        <h2 class="section-title">06 // WHAT TO DO IF YOUR SYSTEM IS INFECTED</h2>
+
+        <div class="card">
+            <ol>
+                <li>
+                    <strong class="green">Disconnect if necessary:</strong>
+                    If you suspect active malware spreading across a
+                    network, disconnect the affected device from Wi-Fi
+                    or Ethernet.
+                </li>
+
+                <li>
+                    <strong class="green">Do not enter passwords:</strong>
+                    Avoid signing in to important accounts on a device
+                    that may be compromised.
+                </li>
+
+                <li>
+                    <strong class="green">Run a trusted security scan:</strong>
+                    Use built-in or reputable security software.
+                </li>
+
+                <li>
+                    <strong class="green">Protect your accounts:</strong>
+                    From a separate, trusted device, change passwords
+                    for important accounts and review active sessions.
+                </li>
+
+                <li>
+                    <strong class="green">Check your backups:</strong>
+                    Keep backup copies safe and avoid connecting clean
+                    backups to a potentially infected system until it
+                    has been assessed.
+                </li>
+
+                <li>
+                    <strong class="green">Seek help when needed:</strong>
+                    For ransomware, financial theft, or a serious
+                    compromise, contact a trusted technician or the
+                    appropriate incident-response service.
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- CYBERSECURITY MYTHS -->
+
+    <section id="myths">
+        <h2 class="section-title">07 // CYBERSECURITY MYTHS</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Myth: Macs and Linux Cannot Get Malware</h3>
+
+                <p>
+                    Reality: Every operating system can be targeted.
+                    Updates, careful software installation, and safe
+                    account practices matter on all platforms.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Myth: Antivirus Solves Everything</h3>
+
+                <p>
+                    Reality: Security software helps, but it cannot
+                    eliminate every risk. Good habits and reliable
+                    backups remain important.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Myth: HTTPS Means a Website Is Safe</h3>
+
+                <p>
+                    Reality: HTTPS encrypts the connection, but a
+                    malicious website can also use HTTPS. Verify the
+                    domain and be careful with unexpected requests.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SECURITY CHECKLIST -->
+
+    <section id="checklist">
+        <h2 class="section-title">08 // YOUR SECURITY CHECKLIST</h2>
+
+        <div class="card">
+            <p>Select each item after you have checked it.</p>
+
+            <div class="progress-text" id="progress-text">
+                Security progress: 0%
+            </div>
+
+            <div
+                class="progress-wrap"
+                role="progressbar"
+                aria-label="Security checklist progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="progress-wrap"
+            >
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <ul class="checklist" id="security-checklist">
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        My operating system is updated.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        My security protection is enabled.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        My firewall is enabled.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        I use unique passwords for important accounts.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Multifactor authentication is enabled where possible.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        Important files are backed up.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        I remove applications I do not trust.
+                    </label>
+                </li>
+
+                <li>
+                    <label>
+                        <input type="checkbox">
+                        I avoid suspicious links and downloads.
+                    </label>
+                </li>
+            </ul>
+
+            <button class="button" id="reset-checklist" type="button">
+                RESET CHECKLIST
+            </button>
+        </div>
+    </section>
+
+    <!-- LEARNING RESOURCES -->
+
+    <section id="resources">
+        <h2 class="section-title">09 // LEARNING RESOURCES</h2>
+
+        <div class="grid">
+
+            <article class="card">
+                <h3>Microsoft Security</h3>
+
+                <p>
+                    Find official information about Windows security and protection.
+                </p>
+
+                <p>
+                    <a
+                        href="https://support.microsoft.com/windows"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Visit Microsoft Support</a>
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Google Safety Center</h3>
+
+                <p>
+                    Learn about account safety, privacy, and online security.
+                </p>
+
+                <p>
+                    <a
+                        href="https://safety.google/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Visit Google Safety Center</a>
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>CISA</h3>
+
+                <p>
+                    Explore cybersecurity guidance and practical security recommendations.
+                </p>
+
+                <p>
+                    <a
+                        href="https://www.cisa.gov/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Visit CISA</a>
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>OWASP</h3>
+
+                <p>
+                    Learn about web application security and common security risks.
+                </p>
+
+                <p>
+                    <a
+                        href="https://owasp.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Visit OWASP</a>
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACT AND ABOUT -->
+
+    <section id="contact">
+        <h2 class="section-title">10 // CONTACT &amp; ABOUT</h2>
+
+        <div class="contact">
+            <h3 class="green">CODING PLATFORM BY VIVEAKA HACKER</h3>
+
+            <p>
+                This educational page is intended to help people understand
+                malware risks and improve their own system security.
+            </p>
+
+            <p>
+                <strong class="green">Mission:</strong>
+                Learn cybersecurity, protect your devices, and use
+                technical knowledge responsibly.
+            </p>
+
+            <p>
+                <strong class="green">Remember:</strong>
+                Practice security testing only on systems you own or
+                have explicit permission to test.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<!-- WEBSITE FOOTER AND CONTACT DETAILS -->
+
+<footer>
+
+    <p class="green">
+        [ SYSTEM STATUS: SECURITY AWARENESS ACTIVE ]
+    </p>
+
+    <p>
+        &copy; <span id="year"></span> VIVEAKA HACKER | CODING PLATFORM
+    </p>
+
+    <p>Learn. Secure. Protect. Repeat.</p>
+
+    <!-- EMAIL AND PHONE NUMBER AT THE BOTTOM -->
+
+    <div class="footer-contact">
+
+        <p class="green">
+            <strong>CONTACT VIVEAKA HACKER</strong>
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:viveakanandsingh086@gmail.com">
+                viveakanandsingh086@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <a href="tel:+919334024107">
+                +91 9334024107
+            </a>
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ALL JAVASCRIPT IS INCLUDED IN THIS SAME HTML FILE -->
+
+<script>
+
+    /* AUTOMATIC FOOTER YEAR */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* INTERACTIVE SECURITY CHECKLIST */
+
+    const checklist = document.getElementById("security-checklist");
+
+    const checkboxes = checklist.querySelectorAll(
+        'input[type="checkbox"]'
+    );
+
+    const progressBar = document.getElementById("progress-bar");
+
+    const progressText = document.getElementById("progress-text");
+
+    const progressWrap = document.getElementById("progress-wrap");
+
+    const resetButton = document.getElementById("reset-checklist");
+
+
+    function updateProgress() {
+
+        const total = checkboxes.length;
+
+        const completed = Array.from(checkboxes)
+            .filter(function (checkbox) {
+                return checkbox.checked;
+            }).length;
+
+        const percentage = total === 0
+            ? 0
+            : Math.round((completed / total) * 100);
+
+        progressBar.style.width = percentage + "%";
+
+        progressText.textContent =
+            "Security progress: " + percentage + "% (" +
+            completed + "/" + total + " completed)";
+
+        progressWrap.setAttribute("aria-valuenow", percentage);
+
+    }
+
+
+    checkboxes.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", updateProgress);
+
+    });
+
+
+    resetButton.addEventListener("click", function () {
+
+        checkboxes.forEach(function (checkbox) {
+
+            checkbox.checked = false;
+
+        });
+
+        updateProgress();
+
+    });
+
+
+    updateProgress();
+
+
+    /* FULL-SCREEN MATRIX HACKER BACKGROUND */
+
+    (function () {
+
+        const canvas = document.getElementById("hacker-background");
+
+        const ctx = canvas.getContext("2d");
+
+        const characters =
+            "01ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アイウエオカキクケコサシスセソ";
+
+        const fontSize = 16;
+
+        let columns = 0;
+
+        let drops = [];
+
+        let animationFrame = null;
+
+
+        function resizeCanvas() {
+
+            const dpr = Math.min(
+                window.devicePixelRatio || 1,
+                2
+            );
+
+            canvas.width = Math.floor(
+                window.innerWidth * dpr
+            );
+
+            canvas.height = Math.floor(
+                window.innerHeight * dpr
+            );
+
+            canvas.style.width =
+                window.innerWidth + "px";
+
+            canvas.style.height =
+                window.innerHeight + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            columns = Math.ceil(
+                window.innerWidth / fontSize
+            );
+
+            drops = Array.from(
+                { length: columns },
+                function () {
+                    return Math.random() *
+                        (-window.innerHeight / fontSize);
+                }
+            );
+
+            ctx.fillStyle = "#020503";
+
+            ctx.fillRect(
+                0,
+                0,
+                window.innerWidth,
+                window.innerHeight
+            );
+
+        }
+
+
+        function drawMatrix() {
+
+            const width = window.innerWidth;
+
+            const height = window.innerHeight;
+
+            /* Create the falling-code trail */
+
+            ctx.fillStyle = "rgba(2, 5, 3, 0.12)";
+
+            ctx.fillRect(
+                0,
+                0,
+                width,
+                height
+            );
+
+            ctx.font = fontSize + "px monospace";
+
+            ctx.textBaseline = "top";
+
+
+            for (let i = 0; i < drops.length; i++) {
+
+                const character = characters.charAt(
+                    Math.floor(
+                        Math.random() * characters.length
+                    )
+                );
+
+                const x = i * fontSize;
+
+                const y = drops[i] * fontSize;
+
+
+                if (Math.random() > 0.985) {
+
+                    ctx.fillStyle = "#eaffed";
+
+                } else if (Math.random() > 0.65) {
+
+                    ctx.fillStyle = "#00ff9d";
+
+                } else {
+
+                    ctx.fillStyle = "#00a82b";
+
+                }
+
+
+                ctx.fillText(character, x, y);
+
+
+                if (
+                    y > height &&
+                    Math.random() > 0.975
+                ) {
+
+                    drops[i] = 0;
+
+                }
+
+
+                drops[i] += 0.42;
+
+            }
+
+
+            animationFrame =
+                window.requestAnimationFrame(drawMatrix);
+
+        }
+
+
+        window.addEventListener("resize", function () {
+
+            if (animationFrame !== null) {
+
+                window.cancelAnimationFrame(animationFrame);
+
+            }
+
+            resizeCanvas();
+
+            drawMatrix();
+
+        });
+
+
+        resizeCanvas();
+
+        drawMatrix();
+
+    })();
+
+</script>
+```
+
+</body>
+</html>

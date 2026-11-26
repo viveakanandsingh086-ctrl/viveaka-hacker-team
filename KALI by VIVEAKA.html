@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>How To Use Kali Linux O.S. By (VIVEAKA HACKER)</title>
+
+    <meta name="description"
+          content="Learn Kali Linux, Linux commands, networking, cybersecurity, and ethical hacking basics with VIVEAKA HACKER.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080c12;
+            color: #e6edf3;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111827, #071a26);
+            padding: 35px 15px;
+            text-align: center;
+            border-bottom: 2px solid #00e5ff;
+        }
+
+        header h1 {
+            color: #00e5ff;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        nav {
+            background: #101820;
+            padding: 14px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #263746;
+        }
+
+        nav a {
+            color: #00e5ff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: radial-gradient(circle, #123344, #080c12 70%);
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #00e5ff;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+            color: #cbd5e1;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #00e5ff;
+            color: #061018;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 35px 0;
+            border-bottom: 1px solid #263746;
+        }
+
+        h2 {
+            color: #00e5ff;
+            margin-bottom: 20px;
+            font-size: 27px;
+        }
+
+        h3 {
+            color: #79e8ff;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin: 10px 0 20px 25px;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .card {
+            background: #101820;
+            border: 1px solid #263746;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        pre {
+            background: #020609;
+            color: #8cffb0;
+            padding: 18px;
+            border-radius: 7px;
+            overflow-x: auto;
+            border-left: 4px solid #00e5ff;
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        code {
+            color: #8cffb0;
+            background: #020609;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .warning {
+            background: #2a1b0b;
+            border-left: 4px solid #ffb020;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #0d251b;
+            border-left: 4px solid #39e58c;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .contact a {
+            color: #00e5ff;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #05080c;
+            text-align: center;
+            padding: 25px 15px;
+            color: #94a3b8;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>HOW TO USE KALI LINUX O.S. by (VIVEAKA HACKER)</h1>
+    <p>Cybersecurity Learning Platform By (VIVEAKA HACKER)</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#intro">Introduction</a>
+    <a href="#install">Installation</a>
+    <a href="#commands">Commands</a>
+    <a href="#network">Networking</a>
+    <a href="#security">Cybersecurity</a>
+    <a href="#about">About Me</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>WELCOME TO KALI LINUX</h2>
+
+    <p>
+        Learn Linux fundamentals, command-line tools, networking,
+        digital security, and ethical hacking concepts step by step.
+        Build your cybersecurity knowledge with VIVEAKA HACKER.
+    </p>
+
+    <a href="#intro" class="button">START LEARNING</a>
+</div>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<section id="intro">
+    <h2>1. What Is Kali Linux?</h2>
+
+    <p>
+        Kali Linux is a Debian-based Linux operating system designed
+        mainly for penetration testing, digital forensics, security
+        research, and cybersecurity education.
+    </p>
+
+    <p>
+        It includes many security-related utilities, but it can also
+        be used to learn Linux, scripting, networking, and system
+        administration.
+    </p>
+
+    <div class="card">
+        <h3>Important Features</h3>
+
+        <ul>
+            <li>Linux command-line environment.</li>
+            <li>Security testing and forensic tools.</li>
+            <li>Networking and troubleshooting utilities.</li>
+            <li>Support for virtual machines.</li>
+            <li>Package management through APT.</li>
+            <li>Customizable desktop environments.</li>
+            <li>Support for Python, Bash, and other programming tools.</li>
+        </ul>
+    </div>
+
+    <h3>Who Can Learn Kali Linux?</h3>
+
+    <p>
+        Students, programmers, system administrators, security
+        professionals, and beginners interested in cybersecurity
+        can learn Kali Linux.
+    </p>
+
+    <div class="warning">
+        <strong>Important:</strong>
+        Kali Linux is not a magic hacking system. Understanding
+        Linux, networking, programming, and security fundamentals
+        is essential before using advanced tools.
+    </div>
+</section>
+
+<!-- INSTALLATION -->
+
+<section id="install">
+    <h2>2. How To Install Kali Linux</h2>
+
+    <p>
+        There are several ways to get started with Kali Linux.
+        Beginners can use a virtual machine to experiment without
+        replacing their main operating system.
+    </p>
+
+    <h3>Method 1: Virtual Machine</h3>
+
+    <ol>
+        <li>Visit the official Kali Linux website.</li>
+        <li>Download an appropriate official installation image.</li>
+        <li>Install a compatible virtual machine application.</li>
+        <li>Create a new virtual machine.</li>
+        <li>Allocate suitable RAM, CPU cores, and disk space.</li>
+        <li>Attach the Kali Linux image to the virtual machine.</li>
+        <li>Follow the installation instructions.</li>
+        <li>Install updates after completing the setup.</li>
+    </ol>
+
+    <p>
+        Official website:
+        <a href="https://www.kali.org/"
+           target="_blank" rel="noopener noreferrer">
+            https://www.kali.org/
+        </a>
+    </p>
+
+    <h3>Method 2: Live USB</h3>
+
+    <p>
+        A Live USB lets you boot a compatible computer into Kali Linux
+        without necessarily installing it on the internal drive.
+        Creating bootable media can erase the selected USB drive, so
+        back up its contents first.
+    </p>
+
+    <h3>Method 3: Install on a Computer</h3>
+
+    <p>
+        Installing Kali directly on a computer requires careful
+        partitioning. Back up important files and verify which disk
+        you are modifying before proceeding.
+    </p>
+
+    <div class="warning">
+        Beginners should consider a virtual machine first.
+        Incorrect disk partitioning can destroy existing data.
+    </div>
+</section>
+
+<!-- FIRST STEPS -->
+
+<section id="first-steps">
+    <h2>3. Getting Started</h2>
+
+    <h3>Open the Terminal</h3>
+
+    <p>
+        The terminal lets you interact with Linux by entering commands.
+        You can open it from the desktop application menu or use the
+        terminal shortcut configured by your desktop environment.
+    </p>
+
+    <h3>Understand the Prompt</h3>
+
+    <pre>
+user@kali:~$
+    </pre>
+
+    <ul>
+        <li><code>user</code> is the current username.</li>
+        <li><code>kali</code> is the computer's hostname.</li>
+        <li><code>~</code> usually represents the user's home directory.</li>
+        <li><code>$</code> commonly indicates a regular-user shell.</li>
+    </ul>
+
+    <p>
+        A root shell commonly uses <code>#</code> as its prompt,
+        although prompt symbols can be customized.
+    </p>
+</section>
+
+<!-- BASIC COMMANDS -->
+
+<section id="commands">
+    <h2>4. Basic Kali Linux Commands</h2>
+
+    <p>
+        These commands are useful for everyday Linux navigation,
+        file management, system information, and learning.
+    </p>
+
+    <div class="card">
+        <h3>4.1 Basic Navigation</h3>
+
+        <pre>
+pwd
+ls
+ls -la
+cd Documents
+cd ..
+cd ~
+clear
+whoami
+        </pre>
+
+        <ul>
+            <li><code>pwd</code> — displays the current directory.</li>
+            <li><code>ls</code> — lists files and directories.</li>
+            <li><code>ls -la</code> — shows hidden files and detailed listings.</li>
+            <li><code>cd Documents</code> — enters the Documents directory.</li>
+            <li><code>cd ..</code> — moves to the parent directory.</li>
+            <li><code>cd ~</code> — returns to your home directory.</li>
+            <li><code>clear</code> — clears the terminal display.</li>
+            <li><code>whoami</code> — displays the current username.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>4.2 File and Directory Management</h3>
+
+        <pre>
+mkdir practice
+cd practice
+touch notes.txt
+echo "Hello Kali Linux" > notes.txt
+cat notes.txt
+cp notes.txt backup.txt
+mv backup.txt saved.txt
+mkdir projects
+rmdir projects
+        </pre>
+
+        <ul>
+            <li><code>mkdir</code> — creates a directory.</li>
+            <li><code>touch</code> — creates an empty file if it doesn't exist.</li>
+            <li><code>echo</code> — prints text or writes it to a file.</li>
+            <li><code>cat</code> — displays file contents.</li>
+            <li><code>cp</code> — copies files.</li>
+            <li><code>mv</code> — moves or renames files.</li>
+            <li><code>rmdir</code> — removes an empty directory.</li>
+        </ul>
+
+        <p>
+            The greater-than symbol <code>&gt;</code> replaces a file's
+            existing contents. Use <code>&gt;&gt;</code> to append text.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>4.3 Reading Files and Finding Information</h3>
+
+        <pre>
+cat notes.txt
+less notes.txt
+head notes.txt
+tail notes.txt
+wc -l notes.txt
+grep "Hello" notes.txt
+find . -name "notes.txt"
+        </pre>
+
+        <ul>
+            <li><code>less</code> — views longer files page by page.</li>
+            <li><code>head</code> — displays the beginning of a file.</li>
+            <li><code>tail</code> — displays the end of a file.</li>
+            <li><code>wc -l</code> — counts lines.</li>
+            <li><code>grep</code> — searches text for a pattern.</li>
+            <li><code>find</code> — searches for files and directories.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>4.4 System Information</h3>
+
+        <pre>
+uname -a
+uname -r
+hostname
+date
+uptime
+free -h
+df -h
+du -sh .
+lscpu
+        </pre>
+
+        <ul>
+            <li><code>uname -a</code> — displays kernel and system information.</li>
+            <li><code>uname -r</code> — displays the kernel version.</li>
+            <li><code>hostname</code> — displays the system hostname.</li>
+            <li><code>date</code> — displays the system date and time.</li>
+            <li><code>uptime</code> — shows how long the system has been running.</li>
+            <li><code>free -h</code> — displays memory usage.</li>
+            <li><code>df -h</code> — displays filesystem disk usage.</li>
+            <li><code>du -sh .</code> — estimates the current directory's size.</li>
+            <li><code>lscpu</code> — displays CPU information.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>4.5 Package Management</h3>
+
+        <pre>
+sudo apt update
+apt list --upgradable
+sudo apt upgrade
+sudo apt install nano
+nano notes.txt
+sudo apt remove nano
+        </pre>
+
+        <ul>
+            <li><code>sudo</code> — runs an authorized command with elevated privileges.</li>
+            <li><code>apt update</code> — refreshes package information.</li>
+            <li><code>apt upgrade</code> — upgrades installed packages.</li>
+            <li><code>apt install</code> — installs a package.</li>
+            <li><code>nano</code> — opens a simple terminal text editor.</li>
+            <li><code>apt remove</code> — removes an installed package.</li>
+        </ul>
+
+        <div class="warning">
+            Review package changes before confirming an upgrade or removal.
+            Avoid copying commands from unknown websites without understanding them.
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>4.6 Users and Permissions</h3>
+
+        <pre>
+id
+groups
+ls -l
+chmod 644 notes.txt
+chmod u+x script.sh
+stat notes.txt
+        </pre>
+
+        <ul>
+            <li><code>id</code> — displays user and group IDs.</li>
+            <li><code>groups</code> — displays group memberships.</li>
+            <li><code>ls -l</code> — displays file permissions and ownership.</li>
+            <li><code>chmod</code> — changes file permissions.</li>
+            <li><code>stat</code> — displays file metadata.</li>
+        </ul>
+
+        <p>
+            For example, <code>chmod 644 notes.txt</code> normally gives
+            the owner read/write access and other users read access,
+            subject to filesystem and access-control rules.
+        </p>
+    </div>
+</section>
+
+<!-- NETWORKING -->
+
+<section id="network">
+    <h2>5. Networking Commands</h2>
+
+    <p>
+        Networking knowledge is important for system administration
+        and cybersecurity. Start by understanding your own computer
+        and the networks you are authorized to use.
+    </p>
+
+    <div class="card">
+        <h3>Useful Commands</h3>
+
+        <pre>
+ip addr
+ip route
+ip link
+hostname -I
+ping -c 4 127.0.0.1
+ss -tuln
+getent hosts example.com
+curl -I https://example.com
+        </pre>
+
+        <ul>
+            <li><code>ip addr</code> — displays network interfaces and addresses.</li>
+            <li><code>ip route</code> — displays the routing table.</li>
+            <li><code>ip link</code> — displays network interface information.</li>
+            <li><code>hostname -I</code> — displays available host IP addresses.</li>
+            <li><code>ping</code> — tests network reachability where permitted.</li>
+            <li><code>ss -tuln</code> — lists listening TCP/UDP sockets.</li>
+            <li><code>getent hosts</code> — looks up host information.</li>
+            <li><code>curl -I</code> — requests HTTP response headers.</li>
+        </ul>
+
+        <p>
+            Network tools may show different results depending on your
+            network, firewall, permissions, and system configuration.
+        </p>
+    </div>
+
+    <h3>What Is an IP Address?</h3>
+
+    <p>
+        An IP address identifies a network interface on an IP network.
+        IPv4 addresses look like <code>192.168.1.10</code>, while IPv6
+        addresses use hexadecimal groups separated by colons.
+    </p>
+
+    <h3>What Is DNS?</h3>
+
+    <p>
+        The Domain Name System (DNS) translates domain names into
+        information used to locate services on a network.
+    </p>
+
+    <h3>What Is a Port?</h3>
+
+    <p>
+        A port number helps identify a network service on a host.
+        For example, HTTPS commonly uses TCP port 443.
+    </p>
+</section>
+
+<!-- CYBERSECURITY -->
+
+<section id="security">
+    <h2>6. Cybersecurity Fundamentals</h2>
+
+    <h3>What Is Cybersecurity?</h3>
+
+    <p>
+        Cybersecurity involves protecting computers, networks,
+        applications, and information from unauthorized access,
+        misuse, disruption, and data loss.
+    </p>
+
+    <div class="card">
+        <h3>Important Concepts</h3>
+
+        <ul>
+            <li><strong>Confidentiality:</strong> Information is accessible only to authorized parties.</li>
+            <li><strong>Integrity:</strong> Information remains accurate and protected against unauthorized changes.</li>
+            <li><strong>Availability:</strong> Systems and information remain accessible when needed.</li>
+            <li><strong>Authentication:</strong> Verifying a user's or system's identity.</li>
+            <li><strong>Authorization:</strong> Determining what an authenticated identity may do.</li>
+            <li><strong>Encryption:</strong> Protecting information using cryptographic techniques.</li>
+            <li><strong>Patch management:</strong> Applying security updates to reduce known risks.</li>
+            <li><strong>Backups:</strong> Maintaining recoverable copies of important data.</li>
+        </ul>
+    </div>
+
+    <h3>How to Stay Safe Online</h3>
+
+    <ol>
+        <li>Use strong, unique passwords.</li>
+        <li>Enable multifactor authentication where available.</li>
+        <li>Keep your operating system and applications updated.</li>
+        <li>Avoid suspicious links and unexpected attachments.</li>
+        <li>Download software from trustworthy sources.</li>
+        <li>Back up important files regularly.</li>
+        <li>Use secure connections when handling sensitive information.</li>
+        <li>Review application permissions and account activity.</li>
+        <li>Never share passwords, recovery codes, or private keys.</li>
+    </ol>
+
+    <h3>What Is Ethical Hacking?</h3>
+
+    <p>
+        Ethical hacking is authorized security testing designed to
+        identify and help fix vulnerabilities. It requires a clearly
+        defined scope, permission from the system owner, and responsible
+        handling of any information discovered.
+    </p>
+
+    <div class="warning">
+        Only test systems you own or have explicit permission to assess.
+        Accessing another person's device, account, or network without
+        authorization can violate privacy and the law.
+    </div>
+</section>
+
+<!-- SECURITY TOOLS -->
+
+<section id="tools">
+    <h2>7. Introduction to Security Tools</h2>
+
+    <div class="card">
+        <h3>Nmap</h3>
+
+        <p>
+            Nmap is a network discovery and security auditing tool.
+            It can help administrators inventory authorized systems
+            and understand exposed network services.
+        </p>
+
+        <pre>
+nmap --version
+nmap -h
+        </pre>
+
+        <p>
+            These commands display the installed version and help
+            information without scanning a target.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Wireshark</h3>
+
+        <p>
+            Wireshark is a network protocol analyzer used to examine
+            packet captures and understand network communication.
+        </p>
+
+        <p>
+            It is useful for troubleshooting and learning protocols
+            in your own lab. Capture only traffic you are authorized
+            to inspect, and protect any sensitive packet data.
+        </p>
+
+        <pre>
+wireshark --version
+wireshark --help
+        </pre>
+    </div>
+
+    <div class="card">
+        <h3>Python</h3>
+
+        <p>
+            Python is a programming language used for automation,
+            data processing, scripting, and security research.
+        </p>
+
+        <pre>
+python3 --version
+python3
+print("Hello, Kali Linux!")
+exit()
+        </pre>
+
+        <p>
+            The example prints a message. Python can also be used to
+            automate routine administrative tasks and analyze data.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Bash</h3>
+
+        <p>
+            Bash is a command-line shell commonly used on Linux.
+            Shell scripts can automate repetitive tasks.
+        </p>
+
+        <pre>
+#!/bin/bash
+echo "Welcome to Kali Linux"
+whoami
+pwd
+        </pre>
+
+        <p>
+            Save the example as <code>hello.sh</code>. Review the
+            script, then run it in your own environment with:
+        </p>
+
+        <pre>
+bash hello.sh
+        </pre>
+    </div>
+</section>
+
+<!-- TROUBLESHOOTING -->
+
+<section id="troubleshooting">
+    <h2>8. Common Problems and Solutions</h2>
+
+    <h3>Problem: Permission Denied</h3>
+
+    <p>
+        Check whether you have permission to access the file or
+        directory. Use <code>ls -l</code> to inspect permissions.
+        Do not automatically run every command as root.
+    </p>
+
+    <h3>Problem: Package Not Found</h3>
+
+    <p>
+        Check the spelling of the package name and refresh package
+        information using <code>sudo apt update</code>. Verify that
+        the package is available in your configured repositories.
+    </p>
+
+    <h3>Problem: No Internet Connection</h3>
+
+    <p>
+        Inspect your network interfaces using <code>ip addr</code>,
+        check your routes using <code>ip route</code>, and verify
+        your virtual machine's network settings if applicable.
+    </p>
+
+    <h3>Problem: Command Not Found</h3>
+
+    <p>
+        Check the spelling, consult the command's manual page, and
+        verify whether the relevant package is installed.
+    </p>
+
+    <pre>
+man ls
+ls --help
+command -v python3
+    </pre>
+</section>
+
+<!-- LEARNING ROADMAP -->
+
+<section id="roadmap">
+    <h2>9. Kali Linux Learning Roadmap</h2>
+
+    <div class="card">
+        <h3>Level 1: Linux Fundamentals</h3>
+        <ul>
+            <li>Learn basic terminal commands.</li>
+            <li>Understand files, directories, and permissions.</li>
+            <li>Practice text editing and shell navigation.</li>
+        </ul>
+
+        <h3>Level 2: Networking</h3>
+        <ul>
+            <li>Learn IP addresses, DNS, ports, and routing.</li>
+            <li>Understand TCP, UDP, HTTP, and HTTPS.</li>
+            <li>Practice troubleshooting your own network.</li>
+        </ul>
+
+        <h3>Level 3: Programming</h3>
+        <ul>
+            <li>Learn Python basics.</li>
+            <li>Practice Bash scripting.</li>
+            <li>Understand variables, conditions, loops, and functions.</li>
+        </ul>
+
+        <h3>Level 4: Security Fundamentals</h3>
+        <ul>
+            <li>Learn authentication and access control.</li>
+            <li>Understand common security vulnerabilities.</li>
+            <li>Study patching, logging, and incident response.</li>
+        </ul>
+
+        <h3>Level 5: Authorized Practice Labs</h3>
+        <ul>
+            <li>Use deliberately vulnerable training environments.</li>
+            <li>Document your tests and findings.</li>
+            <li>Practice writing clear remediation recommendations.</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <strong>Learning tip:</strong>
+        Spend time practicing each concept in a safe lab instead of
+        memorizing commands without understanding what they do.
+    </div>
+</section>
+
+<!-- IMPORTANT RESOURCES -->
+
+<section id="resources">
+    <h2>10. Official Learning Resources</h2>
+
+    <ul>
+        <li>
+            <a href="https://www.kali.org/docs/"
+               target="_blank" rel="noopener noreferrer">
+                Kali Linux Official Documentation
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.kali.org/tools/"
+               target="_blank" rel="noopener noreferrer">
+                Kali Linux Tools Directory
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.debian.org/doc/"
+               target="_blank" rel="noopener noreferrer">
+                Debian Documentation
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.python.org/doc/"
+               target="_blank" rel="noopener noreferrer">
+                Python Documentation
+            </a>
+        </li>
+
+        <li>
+            <a href="https://nmap.org/book/"
+               target="_blank" rel="noopener noreferrer">
+                Nmap Reference Guide
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.wireshark.org/docs/"
+               target="_blank" rel="noopener noreferrer">
+                Wireshark Documentation
+            </a>
+        </li>
+    </ul>
+</section>
+
+<!-- ABOUT ME -->
+
+<section id="about" class="contact">
+    <h2>11. About Me</h2>
+
+    <div class="card">
+        <h3>OFFICIAL VIVEAKA HACKER</h3>
+
+        <p>
+            Hello! I am VIVEAKA SINGH HACKER.
+            Welcome to my Kali Linux learning platform.
+        </p>
+
+        <p>
+            This website is dedicated to learning Linux,
+            networking, cybersecurity, and ethical hacking
+            fundamentals.
+        </p>
+
+        <p>
+            My goal is to improve My Group Members' technical knowledge,
+            explore cybersecurity concepts, and promote
+            responsible digital security.
+        </p>
+
+        <h3>Contact Information</h3>
+
+        <p>
+            <strong>Website Creator:</strong>VIVEAKA SINGH HACKER
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <a href="tel:9334024107">9334024107</a>
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:viveakanandsingh086@gmail.com">
+                viveakanandsingh086@gmail.com
+            </a>
+        </p>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+
+<section id="disclaimer">
+    <h2>12. Educational Disclaimer</h2>
+
+    <p>
+        This website is intended for educational purposes, Linux
+        administration, and responsible cybersecurity learning.
+    </p>
+
+    <p>
+        All security testing must be performed on systems you own
+        or have explicit permission to assess. You are responsible
+        for complying with applicable laws, privacy requirements,
+        and organizational policies.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>
+        &copy; 2026 VIVEAKA SINGH HACKER |
+        How To Use Kali Linux O.S.
+    </p>
+
+    <p>Learn Linux. Understand Security. Use Technology Responsibly.</p>
+</footer>
+
+</body>
+</html>

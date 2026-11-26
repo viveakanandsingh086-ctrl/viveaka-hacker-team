@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Viveaka Hacker HTML Coding Platform</title>
+
+<meta name="description" content="Learn HTML from basic to advanced with Viveaka HTML Coding Platform.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #00ff88;
+    --cyan: #00e5ff;
+    --blue: #398bff;
+    --bg: #020806;
+    --panel: rgba(2, 13, 10, 0.94);
+    --text: #e3ffed;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+/* MULTI-LAYER HACKER BACKGROUND */
+
+#matrixBackground {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #062116 0%,
+            #020b07 55%,
+            #010403 100%
+        );
+}
+
+/* Terminal scan lines */
+
+#matrixBackground::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 255, 136, 0.045) 4px
+    );
+}
+
+/* Moving terminal data */
+
+.terminal-stream {
+    position: fixed;
+    top: -120%;
+    bottom: auto;
+    width: max-content;
+    max-width: 45vw;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    white-space: pre;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 1.5px;
+    overflow-wrap: normal;
+    word-break: normal;
+    animation: terminalFall linear infinite;
+    will-change: transform;
+    text-shadow: 0 0 8px currentColor;
+}
+
+.stream-green {
+    color: #00ff88;
+    opacity: 0.48;
+}
+
+.stream-cyan {
+    color: #00e5ff;
+    opacity: 0.36;
+}
+
+.stream-blue {
+    color: #398bff;
+    opacity: 0.32;
+}
+
+.stream-bright {
+    color: #76ffb2;
+    opacity: 0.42;
+}
+
+@keyframes terminalFall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(240%);
+    }
+}
+
+/* BACKGROUND CODE POSITIONS */
+
+.stream-1 {
+    left: 1%;
+    animation-duration: 19s;
+    animation-delay: -8s;
+}
+
+.stream-2 {
+    left: 13%;
+    animation-duration: 24s;
+    animation-delay: -17s;
+}
+
+.stream-3 {
+    left: 25%;
+    animation-duration: 21s;
+    animation-delay: -5s;
+}
+
+.stream-4 {
+    left: 39%;
+    animation-duration: 26s;
+    animation-delay: -19s;
+}
+
+.stream-5 {
+    left: 52%;
+    animation-duration: 18s;
+    animation-delay: -11s;
+}
+
+.stream-6 {
+    left: 65%;
+    animation-duration: 23s;
+    animation-delay: -14s;
+}
+
+.stream-7 {
+    left: 77%;
+    animation-duration: 20s;
+    animation-delay: -7s;
+}
+
+.stream-8 {
+    left: 89%;
+    animation-duration: 25s;
+    animation-delay: -21s;
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    text-align: center;
+    padding: 35px 15px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 12, 8, 0.95),
+        rgba(0, 48, 32, 0.92),
+        rgba(0, 20, 42, 0.95)
+    );
+    border-bottom: 2px solid var(--green);
+    box-shadow: 0 0 28px rgba(0, 255, 136, 0.18);
+}
+
+header h1 {
+    color: var(--green);
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.7);
+}
+
+header p {
+    color: #d8ffeb;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: rgba(0, 7, 5, 0.97);
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.5);
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.5);
+}
+
+nav a {
+    color: var(--green);
+    text-decoration: none;
+    margin: 8px 12px;
+    display: inline-block;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+/* MAIN CONTENT */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* GLASS TERMINAL PANELS */
+
+section {
+    position: relative;
+    isolation: isolate;
+    background: var(--panel);
+    color: var(--text);
+    padding: 25px;
+    margin: 24px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 136, 0.55);
+    box-shadow:
+        0 0 14px rgba(0, 255, 136, 0.10),
+        0 0 30px rgba(0, 229, 255, 0.035),
+        inset 0 0 18px rgba(0, 255, 136, 0.035);
+    backdrop-filter: blur(8px);
+}
+
+/* Corner highlights */
+
+section::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 18px;
+    width: 70px;
+    height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+h2 {
+    color: var(--green);
+    margin-bottom: 12px;
+    border-bottom: 2px solid rgba(0, 255, 136, 0.4);
+    padding-bottom: 5px;
+    text-shadow: 0 0 9px rgba(0, 255, 136, 0.25);
+}
+
+h3 {
+    margin-top: 15px;
+    color: var(--cyan);
+}
+
+p, li, td, label {
+    color: #e0ffeb;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+/* INLINE CODE */
+
+code {
+    background: #071a12;
+    color: #69ffad;
+    padding: 2px 5px;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(0, 255, 136, 0.20);
+}
+
+/* CODE BLOCKS */
+
+pre {
+    background: rgba(0, 5, 3, 0.98);
+    color: #58ffa5;
+    padding: 18px;
+    border: 1px solid rgba(0, 255, 136, 0.55);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+    line-height: 1.6;
+    box-shadow:
+        inset 0 0 18px rgba(0, 255, 136, 0.045),
+        0 0 10px rgba(0, 255, 136, 0.06);
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border: none;
+}
+
+/* NOTES */
+
+.note {
+    background: rgba(0, 229, 255, 0.08);
+    color: #e0fffa;
+    border-left: 5px solid var(--cyan);
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 4px;
+}
+
+/* NEON BUTTONS */
+
+.button,
+button {
+    display: inline-block;
+    background: linear-gradient(135deg, #00ff88, #00e5ff);
+    color: #00150c;
+    padding: 11px 20px;
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.28);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.button:hover,
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+    box-shadow:
+        0 0 14px rgba(0, 255, 136, 0.65),
+        0 0 28px rgba(0, 229, 255, 0.25);
+}
+
+.button:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: rgba(0, 75, 45, 0.85);
+    color: var(--green);
+}
+
+tr:nth-child(even) {
+    background: rgba(0, 255, 136, 0.035);
+}
+
+/* INPUTS */
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 7px 0 15px;
+    border: 1px solid rgba(0, 255, 136, 0.55);
+    border-radius: 5px;
+    font: inherit;
+    background: #04130b;
+    color: #e0ffeb;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* PREVIEW */
+
+iframe {
+    display: block;
+    background: white;
+    max-width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    background: rgba(0, 6, 4, 0.98);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 30px;
+    border-top: 2px solid var(--green);
+    box-shadow: 0 -5px 24px rgba(0, 255, 136, 0.10);
+}
+
+footer h3 {
+    color: var(--green);
+}
+
+footer a {
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    pre {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .terminal-stream {
+        font-size: 11px;
+        letter-spacing: 1px;
+        opacity: 0.65;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED TERMINAL BACKGROUND -->
+
+<div id="matrixBackground" aria-hidden="true">
+
+    <div class="terminal-stream stream-green stream-1">
+root@viveaka:~$ initializing terminal...
+[OK] Loading HTML modules...
+const system = "VIVEAKA HACKER";
+01001000 01000001 01000011 01001011
+function initializeTerminal() {
+    return "SYSTEM ONLINE";
+}
+root@linux:~$ scanning network...
+[OK] Security modules loaded...
+let status = "ACTIVE";
+01010110 01001001 01010110 01000101
+root@system:~$ running diagnostics...
+    </div>
+
+    <div class="terminal-stream stream-cyan stream-2">
+SYSTEM CHECK // VIVEAKA
+const terminal = document.getElementById("terminal");
+if (systemReady) {
+    console.log("ONLINE");
+}
+01000011 01001111 01000100 01000101
+root@linux:~$ reading system files...
+[OK] Connection established...
+let mode = "CYBER";
+01010011 01000101 01000011 01010101
+    </div>
+
+    <div class="terminal-stream stream-blue stream-3">
+root@cyber:~$ starting processes...
+01001001 01001110 01000110 01001111
+const security = {
+    mode: "protected",
+    status: "active"
+};
+[OK] Modules initialized...
+root@viveaka:~$ terminal ready...
+01010100 01000101 01010010 01001101
+    </div>
+
+    <div class="terminal-stream stream-bright stream-4">
+> VIVEAKA HACKER TERMINAL
+> Loading modules...
+> [################] 100%
+const page = "HTML CODING PLATFORM";
+function runSystem() {
+    return true;
+}
+01001000 01010100 01001101 01001100
+> System status: ONLINE
+root@linux:~$ _
+    </div>
+
+    <div class="terminal-stream stream-green stream-5">
+root@viveaka:~$ ls -la
+drwxr-xr-x system
+-rw-r--r-- index.html
+-rw-r--r-- styles.css
+const theme = "NEON";
+let connection = "ACTIVE";
+01000011 01011001 01000010 01000101
+root@system:~$ checking services...
+[OK] Terminal active...
+    </div>
+
+    <div class="terminal-stream stream-cyan stream-6">
+> NETWORK STATUS: ACTIVE
+> SYSTEM: PROTECTED
+const user = "VIVEAKA";
+const platform = "HTML";
+if (platform === "HTML") {
+    console.log("READY");
+}
+01010100 01000101 01010010 01001101
+root@linux:~$ process complete...
+    </div>
+
+    <div class="terminal-stream stream-blue stream-7">
+root@cyber:~$ monitor --system
+[OK] System initialized...
+01001000 01000001 01000011 01001011
+let securityMode = "ETHICAL";
+const online = true;
+root@viveaka:~$ displaying terminal...
+01010011 01011001 01010011 01010100
+    </div>
+
+    <div class="terminal-stream stream-bright stream-8">
+> INITIALIZING VIVEAKA PLATFORM
+> HTML ENGINE READY
+> CSS ENGINE READY
+> TERMINAL RUNNING...
+const coding = "LEARN PRACTICE CREATE";
+01000001 01000011 01010100 01001001
+root@system:~$ all services running...
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header id="home">
+    <h1>Official Viveaka Hacking HTML Coding Platform</h1>
+    <p>Learn HTML from Basic to Advanced Level</p>
+    <p>Learn • Practice • Create • Build Your Future</p>
+    <a href="#introduction" class="button">Start Learning</a>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#introduction">Introduction</a>
+    <a href="#structure">Structure</a>
+    <a href="#tags">HTML Tags</a>
+    <a href="#lists">Lists</a>
+    <a href="#tables">Tables</a>
+    <a href="#forms">Forms</a>
+    <a href="#css">CSS</a>
+    <a href="#javascript">JavaScript</a>
+    <a href="#practice">Practice</a>
+    <a href="#about">About Me</a>
+</nav>
+
+<main class="container">
+
+<section id="introduction">
+    <h2>1. What Is HTML?</h2>
+
+    <p>
+        HTML stands for <strong>HyperText Markup Language</strong>.
+        It is the standard markup language used to structure content
+        on web pages.
+    </p>
+
+    <p>HTML helps us create:</p>
+
+    <ul>
+        <li>Headings and paragraphs</li>
+        <li>Images and hyperlinks</li>
+        <li>Lists and tables</li>
+        <li>Forms and input fields</li>
+        <li>Audio and video elements</li>
+        <li>Semantic page layouts</li>
+    </ul>
+
+    <div class="note">
+        <strong>Remember:</strong> HTML defines the structure of a
+        webpage. CSS controls its appearance, while JavaScript adds
+        interactive behavior.
+    </div>
+
+    <h3>Is HTML a Programming Language?</h3>
+
+    <p>
+        HTML is a markup language, not a general-purpose programming
+        language. It describes the structure and meaning of webpage
+        content using elements and tags.
+    </p>
+</section>
+
+<section id="structure">
+    <h2>2. Basic Structure of an HTML Document</h2>
+
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to my website.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>Explanation</h3>
+
+    <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> declares an HTML5 document.</li>
+        <li><code>&lt;html&gt;</code> is the root element.</li>
+        <li><code>&lt;head&gt;</code> contains metadata and page settings.</li>
+        <li><code>&lt;title&gt;</code> defines the browser-tab title.</li>
+        <li><code>&lt;body&gt;</code> contains the visible page content.</li>
+        <li><code>&lt;meta charset="UTF-8"&gt;</code> sets the character encoding.</li>
+        <li><code>viewport</code> helps the page adapt to mobile screens.</li>
+    </ul>
+</section>
+
+<section id="tags">
+    <h2>3. Important HTML Tags</h2>
+
+    <table>
+        <tr><th>Tag</th><th>Purpose</th></tr>
+        <tr><td><code>&lt;h1&gt; to &lt;h6&gt;</code></td><td>Headings of different levels</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Paragraph</td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>Line break</td></tr>
+        <tr><td><code>&lt;hr&gt;</code></td><td>Thematic break</td></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td>Important text</td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td>Emphasized text</td></tr>
+        <tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text</td></tr>
+        <tr><td><code>&lt;small&gt;</code></td><td>Side comments or smaller text</td></tr>
+        <tr><td><code>&lt;del&gt;</code></td><td>Deleted text</td></tr>
+        <tr><td><code>&lt;ins&gt;</code></td><td>Inserted text</td></tr>
+        <tr><td><code>&lt;sub&gt;</code></td><td>Subscript</td></tr>
+        <tr><td><code>&lt;sup&gt;</code></td><td>Superscript</td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>Generic block container</td></tr>
+        <tr><td><code>&lt;span&gt;</code></td><td>Generic inline container</td></tr>
+    </table>
+
+    <h3>Example</h3>
+
+    <pre><code>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Subheading&lt;/h2&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;strong&gt;Important text&lt;/strong&gt;
+&lt;em&gt;Emphasized text&lt;/em&gt;
+&lt;mark&gt;Highlighted text&lt;/mark&gt;</code></pre>
+</section>
+
+<section id="links">
+    <h2>4. Links and Images</h2>
+
+    <h3>Creating a Link</h3>
+
+    <pre><code>&lt;a href="https://example.com"&gt;
+    Visit Example Website
+&lt;/a&gt;</code></pre>
+
+    <p>
+        The <code>href</code> attribute specifies the destination
+        of a hyperlink.
+    </p>
+
+    <h3>Opening a Link in a New Tab</h3>
+
+    <pre><code>&lt;a href="https://example.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+    Open Website
+&lt;/a&gt;</code></pre>
+
+    <h3>Adding an Image</h3>
+
+    <pre><code>&lt;img src="photo.jpg"
+     alt="Description of the photograph"
+     width="300"&gt;</code></pre>
+
+    <p>
+        The <code>src</code> attribute specifies the image location.
+        The <code>alt</code> attribute provides alternative text
+        for accessibility and when an image cannot load.
+    </p>
+</section>
+
+<section id="lists">
+    <h2>5. HTML Lists</h2>
+
+    <h3>Unordered List</h3>
+
+    <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+    <h3>Ordered List</h3>
+
+    <pre><code>&lt;ol&gt;
+    &lt;li&gt;Learn HTML&lt;/li&gt;
+    &lt;li&gt;Learn CSS&lt;/li&gt;
+    &lt;li&gt;Learn JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+    <h3>Description List</h3>
+
+    <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Structures webpage content.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+    <p>
+        Use <code>&lt;ul&gt;</code> for unordered items,
+        <code>&lt;ol&gt;</code> for ordered items, and
+        <code>&lt;dl&gt;</code> for terms and descriptions.
+    </p>
+</section>
+
+<section id="tables">
+    <h2>6. HTML Tables</h2>
+
+    <p>Tables display information in rows and columns.</p>
+
+    <pre><code>&lt;table&gt;
+    &lt;caption&gt;Student Marks&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Marks&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Rahul&lt;/td&gt;
+            &lt;td&gt;85&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Aman&lt;/td&gt;
+            &lt;td&gt;90&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+    <ul>
+        <li><code>&lt;table&gt;</code>: creates a table.</li>
+        <li><code>&lt;tr&gt;</code>: creates a row.</li>
+        <li><code>&lt;th&gt;</code>: creates a header cell.</li>
+        <li><code>&lt;td&gt;</code>: creates a data cell.</li>
+        <li><code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code>: group table sections.</li>
+    </ul>
+</section>
+
+<section id="forms">
+    <h2>7. HTML Forms</h2>
+
+    <p>
+        Forms collect information from users, such as names,
+        email addresses, search terms, and feedback.
+    </p>
+
+    <pre><code>&lt;form action="/submit" method="post"&gt;
+    &lt;label for="name"&gt;Your Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"
+           required&gt;
+    &lt;label for="email"&gt;Your Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"
+           required&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <h3>Common Input Types</h3>
+
+    <ul>
+        <li><code>text</code> — text input</li>
+        <li><code>email</code> — email address</li>
+        <li><code>password</code> — password field</li>
+        <li><code>number</code> — numerical input</li>
+        <li><code>date</code> — date selection</li>
+        <li><code>radio</code> — choose one option from a group</li>
+        <li><code>checkbox</code> — select one or more options</li>
+        <li><code>file</code> — select a file</li>
+        <li><code>submit</code> — submit a form</li>
+    </ul>
+
+    <div class="note">
+        This example explains form structure. A working form normally
+        needs a server or another service to receive and process
+        submitted data.
+    </div>
+</section>
+
+<section id="semantic">
+    <h2>8. Semantic HTML</h2>
+
+    <p>
+        Semantic HTML uses elements that describe the meaning
+        of different parts of a webpage.
+    </p>
+
+    <table>
+        <tr><th>Element</th><th>Purpose</th></tr>
+        <tr><td><code>&lt;header&gt;</code></td><td>Introductory content</td></tr>
+        <tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td></tr>
+        <tr><td><code>&lt;main&gt;</code></td><td>Main page content</td></tr>
+        <tr><td><code>&lt;section&gt;</code></td><td>Thematic section</td></tr>
+        <tr><td><code>&lt;article&gt;</code></td><td>Self-contained content</td></tr>
+        <tr><td><code>&lt;aside&gt;</code></td><td>Related side content</td></tr>
+        <tr><td><code>&lt;footer&gt;</code></td><td>Footer information</td></tr>
+        <tr><td><code>&lt;figure&gt;</code></td><td>Illustration or other referenced content</td></tr>
+        <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption for a figure</td></tr>
+    </table>
+
+    <p>
+        Semantic elements can improve accessibility, readability,
+        and the organization of your website.
+    </p>
+</section>
+
+<section id="media">
+    <h2>9. Audio and Video</h2>
+
+    <h3>Audio</h3>
+
+    <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    Your browser does not support audio.
+&lt;/audio&gt;</code></pre>
+
+    <h3>Video</h3>
+
+    <pre><code>&lt;video controls width="400"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Your browser does not support video.
+&lt;/video&gt;</code></pre>
+
+    <p>
+        Replace the example filenames with the actual paths
+        to your audio or video files.
+    </p>
+</section>
+
+<section id="attributes">
+    <h2>10. HTML Attributes</h2>
+
+    <p>
+        Attributes provide additional information about HTML elements.
+        They are generally written in the opening tag.
+    </p>
+
+    <pre><code>&lt;p id="intro" class="highlight"
+   title="Introduction"&gt;
+    Welcome to HTML!
+&lt;/p&gt;</code></pre>
+
+    <ul>
+        <li><code>id</code>: identifies a unique element on the page.</li>
+        <li><code>class</code>: groups elements for CSS or JavaScript.</li>
+        <li><code>style</code>: applies inline CSS.</li>
+        <li><code>title</code>: provides advisory information.</li>
+        <li><code>href</code>: specifies a link destination.</li>
+        <li><code>src</code>: specifies a resource location.</li>
+        <li><code>alt</code>: provides alternative text for images.</li>
+        <li><code>lang</code>: specifies the language of content.</li>
+        <li><code>data-*</code>: stores custom data on elements.</li>
+    </ul>
+</section>
+
+<section id="css">
+    <h2>11. What Is CSS?</h2>
+
+    <p>
+        CSS stands for Cascading Style Sheets. It controls the
+        appearance and layout of HTML pages.
+    </p>
+
+    <h3>Example CSS</h3>
+
+    <pre><code>body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: blue;
+    text-align: center;
+}
+
+p {
+    font-size: 18px;
+}</code></pre>
+
+    <h3>Three Ways to Add CSS</h3>
+
+    <ol>
+        <li>Inline CSS — using the <code>style</code> attribute.</li>
+        <li>Internal CSS — using a <code>&lt;style&gt;</code> element.</li>
+        <li>External CSS — linking a separate <code>.css</code> file.</li>
+    </ol>
+
+    <p>For larger projects, external CSS is often easier to maintain.</p>
+</section>
+
+<section id="javascript">
+    <h2>12. What Is JavaScript?</h2>
+
+    <p>
+        JavaScript is a programming language that can add dynamic
+        behavior and interactivity to web pages.
+    </p>
+
+    <h3>Example</h3>
+
+    <pre><code>&lt;button onclick="showMessage()"&gt;
+    Click Me
+&lt;/button&gt;
+
+&lt;script&gt;
+    function showMessage() {
+        alert("Welcome to Viveaka HTML Coding Platform!");
+    }
+&lt;/script&gt;</code></pre>
+
+    <p>
+        For larger projects, use separate JavaScript files and
+        modern event listeners rather than placing JavaScript
+        directly inside HTML attributes.
+    </p>
+</section>
+
+<section id="comments">
+    <h2>13. HTML Comments</h2>
+
+    <pre><code>&lt;!-- This is an HTML comment --&gt;
+&lt;p&gt;This paragraph appears on the page.&lt;/p&gt;</code></pre>
+
+    <p>
+        Comments help developers explain their code.
+        They are not displayed as normal page content, but they
+        can be viewed in the page source, so never put passwords
+        or secrets inside comments.
+    </p>
+</section>
+
+<section id="entities">
+    <h2>14. HTML Entities</h2>
+
+    <p>
+        HTML entities represent reserved characters and certain
+        special symbols.
+    </p>
+
+    <table>
+        <tr><th>Entity</th><th>Result</th></tr>
+        <tr><td><code>&amp;lt;</code></td><td>&lt;</td></tr>
+        <tr><td><code>&amp;gt;</code></td><td>&gt;</td></tr>
+        <tr><td><code>&amp;amp;</code></td><td>&amp;</td></tr>
+        <tr><td><code>&amp;quot;</code></td><td>&quot;</td></tr>
+        <tr><td><code>&amp;copy;</code></td><td>&copy;</td></tr>
+        <tr><td><code>&amp;nbsp;</code></td><td>Non-breaking space</td></tr>
+    </table>
+</section>
+
+<section id="accessibility">
+    <h2>15. HTML Accessibility</h2>
+
+    <p>
+        Accessible websites are easier for people with different
+        abilities to use.
+    </p>
+
+    <ul>
+        <li>Use meaningful headings in a logical order.</li>
+        <li>Add useful <code>alt</code> text to informative images.</li>
+        <li>Connect form labels with their inputs.</li>
+        <li>Use buttons for actions and links for navigation.</li>
+        <li>Make sure text has sufficient color contrast.</li>
+        <li>Use semantic HTML elements whenever appropriate.</li>
+        <li>Make interactive controls usable with a keyboard.</li>
+    </ul>
+</section>
+
+<section id="best-practices">
+    <h2>16. HTML Best Practices</h2>
+
+    <ol>
+        <li>Use the HTML5 doctype.</li>
+        <li>Write clear, properly nested markup.</li>
+        <li>Close elements that require closing tags.</li>
+        <li>Use lowercase element and attribute names.</li>
+        <li>Quote attribute values.</li>
+        <li>Use semantic HTML where appropriate.</li>
+        <li>Include a suitable page title.</li>
+        <li>Make your pages responsive for mobile devices.</li>
+        <li>Use meaningful links and alternative image text.</li>
+        <li>Validate your HTML to find markup errors.</li>
+        <li>Keep CSS and JavaScript organized as projects grow.</li>
+        <li>Never put private credentials in client-side HTML.</li>
+    </ol>
+</section>
+
+<section id="seo">
+    <h2>17. HTML and SEO Basics</h2>
+
+    <p>
+        SEO means Search Engine Optimization. Good HTML structure
+        helps search engines understand the content of a page.
+    </p>
+
+    <ul>
+        <li>Give each page a descriptive title.</li>
+        <li>Write a relevant meta description.</li>
+        <li>Use descriptive headings.</li>
+        <li>Write meaningful link text.</li>
+        <li>Add appropriate image alt text.</li>
+        <li>Make pages mobile-friendly and accessible.</li>
+        <li>Publish useful, original content.</li>
+    </ul>
+
+    <div class="note">
+        HTML alone cannot guarantee that a website will rank highly
+        in search results.
+    </div>
+</section>
+
+<section id="tools">
+    <h2>18. Tools for Learning HTML</h2>
+
+    <ul>
+        <li>Text editor: Notepad or Visual Studio Code.</li>
+        <li>Browser: Chrome, Firefox, Edge, or another modern browser.</li>
+        <li>Developer Tools: inspect elements and debug webpage styles.</li>
+        <li>HTML validator: check your markup for errors.</li>
+    </ul>
+
+    <p>
+        A beginner can start with a simple text editor and a browser.
+        You do not need expensive software to learn HTML.
+    </p>
+</section>
+
+<section id="roadmap">
+    <h2>19. HTML Learning Roadmap</h2>
+
+    <ol>
+        <li>Learn basic HTML document structure.</li>
+        <li>Practice headings, paragraphs, and text formatting.</li>
+        <li>Learn links, images, and lists.</li>
+        <li>Build tables and forms.</li>
+        <li>Learn semantic HTML and accessibility.</li>
+        <li>Study CSS for design and responsive layouts.</li>
+        <li>Learn JavaScript for interactivity.</li>
+        <li>Build small projects and improve them regularly.</li>
+    </ol>
+
+    <h3>Beginner Project Ideas</h3>
+
+    <ul>
+        <li>Personal portfolio website</li>
+        <li>Student profile page</li>
+        <li>Gym information website</li>
+        <li>Restaurant menu</li>
+        <li>Simple contact page</li>
+        <li>Online HTML notes website</li>
+    </ul>
+</section>
+
+<section id="practice">
+    <h2>20. HTML Practice Area</h2>
+
+    <p>
+        Try changing the example below and experiment with
+        headings, paragraphs, and colors.
+    </p>
+
+    <label for="codeInput">Write your HTML code:</label>
+
+    <textarea id="codeInput" rows="8" spellcheck="false">&lt;h1&gt;Hello World!&lt;/h1&gt;
+&lt;p&gt;I am learning HTML.&lt;/p&gt;
+&lt;p&gt;Welcome to Viveaka HTML Coding Platform.&lt;/p&gt;</textarea>
+
+    <button type="button" id="runButton">Run HTML</button>
+
+    <h3>Output Preview</h3>
+
+    <iframe
+        id="preview"
+        title="HTML code output preview"
+        sandbox=""
+        style="width:100%; height:250px; border:1px solid #00ff88; border-radius:8px; background:white;">
+    </iframe>
+
+    <p class="note">
+        Safety note: the preview runs inside a sandboxed iframe.
+        Do not enter confidential information into online code
+        examples or run code you do not trust.
+    </p>
+</section>
+
+<section id="about">
+    <h2>21. About Me</h2>
+
+    <p>
+        Hello! Welcome to my website, Viveaka HTML Coding Platform.
+        This platform is created to share knowledge about HTML
+        and help beginners understand web development.
+    </p>
+
+    <h3>Contact Information</h3>
+
+    <p>
+        <strong>Phone:</strong>
+        <a href="tel:9334024107">9334024107</a>
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        <a href="mailto:viveakanandsingh086@gmail.com">
+            viveakanandsingh086@gmail.com
+        </a>
+    </p>
+
+    <p>
+        My goal is to learn coding, create websites, and keep
+        improving my web development skills.
+    </p>
+</section>
+
+<section id="faq">
+    <h2>22. Frequently Asked Questions</h2>
+
+    <h3>Q1. Is HTML easy to learn?</h3>
+
+    <p>
+        Yes. HTML is a good starting point for beginners because
+        you can see results directly in a browser.
+    </p>
+
+    <h3>Q2. Can I create a website using only HTML?</h3>
+
+    <p>
+        Yes. You can create a basic website with HTML. CSS makes
+        it more attractive, while JavaScript adds interactivity.
+    </p>
+
+    <h3>Q3. Do I need the internet to write HTML?</h3>
+
+    <p>
+        No. You can write and open local HTML files offline.
+        The internet is needed for online resources and external
+        services.
+    </p>
+
+    <h3>Q4. What should I learn after HTML?</h3>
+
+    <p>
+        Learn CSS next, followed by JavaScript. These technologies
+        form a useful foundation for front-end web development.
+    </p>
+
+    <h3>Q5. Is this practice area a complete online IDE?</h3>
+
+    <p>
+        No. It is a simple HTML preview tool. It does not provide
+        all the features of a professional coding environment.
+    </p>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>Official Viveaka Hacking HTML Coding Platform</h3>
+
+    <p>Learn HTML • Practice Coding • Build Websites</p>
+
+    <p>
+        Email:
+        <a href="mailto:viveakanandsingh086@gmail.com"
+           style="color:#00e5ff;">
+            viveakanandsingh086@gmail.com
+        </a>
+    </p>
+
+    <p>
+        Phone:
+        <a href="tel:9135910381" style="color:#00ff88;">
+            9135910381
+        </a>
+    </p>
+
+    <p>
+        &copy; <span id="year"></span>
+        Official Viveaka Hacking HTML Coding Platform.
+    </p>
+
+    <p>Made for learning and practicing web development.</p>
+</footer>
+
+<script>
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* HTML PRACTICE AREA */
+
+const codeInput = document.getElementById("codeInput");
+const preview = document.getElementById("preview");
+const runButton = document.getElementById("runButton");
+
+function runHTML() {
+    preview.srcdoc = codeInput.value;
+}
+
+runButton.addEventListener("click", runHTML);
+
+runHTML();
+</script>
+
+</body>
+</html>
